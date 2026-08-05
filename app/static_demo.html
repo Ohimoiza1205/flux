@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Flux</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; max-width: 640px; margin: 60px auto; padding: 0 20px; }
+    input { width: 100%; padding: 10px; font-size: 16px; box-sizing: border-box; }
+    button { padding: 10px 20px; margin-top: 10px; font-size: 16px; cursor: pointer; }
+    #status { margin-top: 16px; font-family: monospace; white-space: pre-wrap; color: #555; }
+    img { max-width: 100%; margin-top: 16px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h2>Flux</h2>
+  <input id="prompt" placeholder="a lighthouse at sunset" />
+  <button onclick="run()">Generate</button>
+  <div id="status"></div>
+  <img id="result" style="display:none" />
+
+  <script>
+    function run() {
+      const prompt = document.getElementById("prompt").value;
+      const status = document.getElementById("status");
+      const img = document.getElementById("result");
+      img.style.display = "none";
+      status.textContent = "connecting...";
+
+      const ws = new WebSocket(`ws://${location.host}/ws/generate`);
+      ws.onopen = () => ws.send(JSON.stringify({ prompt }));
+      ws.onmessage = (event) => {
+        const msg = JSON.parse(event.data);
+        status.textContent = JSON.stringify(msg, null, 2);
+        if (msg.status === "done" && msg.result_url) {
+          img.src = msg.result_url;
+          img.style.display = "block";
+          ws.close();
+        }
+      };
+    }
+  </script>
+</body>
+</html>
