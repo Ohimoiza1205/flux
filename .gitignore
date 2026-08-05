@@ -1,0 +1,16 @@
+# secrets
+.env
+
+# python
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.egg-info/
+
+# generated at runtime
+generated/
+
+# os
+.DS_Store
+Thumbs.db

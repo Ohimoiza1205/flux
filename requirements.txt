@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+websockets
+
+# pick ONE, matching whichever API key you have:
+google-genai
+# openai
